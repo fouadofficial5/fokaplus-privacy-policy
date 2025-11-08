@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FOKA+ – Privacy Policy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1d4ed8;
+      --bg3: #9333ea;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --danger: #fb7185;
+      --success: #4ade80;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(circle at 0% 0%, #1e293b 0, #020617 40%),
+        radial-gradient(circle at 100% 100%, #0b1120 0, #020617 45%);
+      overflow-x: hidden;
+    }
+
+    /* Animated gradient overlay */
+    .bg-gradient {
+      position: fixed;
+      inset: -40%;
+      background: conic-gradient(
+        from 45deg,
+        rgba(59, 130, 246, 0.35),
+        rgba(147, 51, 234, 0.35),
+        rgba(236, 72, 153, 0.35),
+        rgba(34, 197, 235, 0.35),
+        rgba(59, 130, 246, 0.35)
+      );
+      filter: blur(100px);
+      opacity: 0.65;
+      animation: spin 40s linear infinite;
+      z-index: -2;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Floating “anime” dots */
+    .dot {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f9a8d4, #ec4899);
+      opacity: 0.55;
+      animation: float 16s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .dot:nth-child(1) {
+      top: 12%;
+      left: 8%;
+      animation-duration: 18s;
+    }
+
+    .dot:nth-child(2) {
+      top: 70%;
+      right: 12%;
+      animation-duration: 22s;
+    }
+
+    .dot:nth-child(3) {
+      bottom: 8%;
+      left: 30%;
+      animation-duration: 19s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        transform: translate3d(10px, -30px, 0) scale(1.1);
+      }
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: linear-gradient(
+          135deg,
+          rgba(15, 23, 42, 0.96),
+          rgba(15, 23, 42, 0.92)
+        ),
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(
+          circle at 100% 100%,
+          rgba(147, 51, 234, 0.2),
+          transparent 55%
+        );
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      padding: 28px 22px 30px;
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 32px 30px 34px;
+      }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.3);
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: radial-gradient(
+        circle at 0 0,
+        rgba(148, 163, 184, 0.3),
+        transparent 55%
+      );
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 3px;
+      gap: 3px;
+      margin: 10px 0 22px;
+    }
+
+    .lang-btn {
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease-out;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #0b1120;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.55);
+    }
+
+    .section {
+      margin-bottom: 18px;
+      padding: 14px 14px 12px;
+      border-radius: 16px;
+      background: radial-gradient(
+          circle at 0 0,
+          rgba(148, 163, 184, 0.1),
+          transparent 55%
+        ),
+        rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span.icon {
+      font-size: 16px;
+    }
+
+    .section p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 4px;
+    }
+
+    .section ul {
+      margin-left: 18px;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .section ul li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 2px;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .danger {
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .lang-block {
+      display: none;
+    }
+
+    .lang-block.active {
+      display: block;
+    }
+
+    /* Arabic alignment */
+    .rtl {
+      direction: rtl;
+      text-align: right;
+    }
+
+    .rtl .section ul {
+      margin-left: 0;
+      margin-right: 18px;
+    }
+
+    footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+
+  <main class="page">
+    <section class="card">
+      <div class="pill-badge">
+        <span class="pill-dot"></span>
+        <span>Privacy · سياسة الخصوصية</span>
+      </div>
+
+      <header class="header">
+        <h1 class="title">FOKA+ Privacy Policy</h1>
+        <p class="subtitle">
+          This page explains how the FOKA+ app collects, uses, and protects your
+          data — including Instagram-related information used to display
+          profiles and verify real interactions.
+        </p>
+      </header>
+
+      <div class="meta-row">
+        <div class="meta-pill">Last updated: <strong>2025-10-01</strong></div>
+        <div class="meta-pill">App: FOKA+</div>
+        <div class="meta-pill">Developer: Fouad Kassi</div>
+        <div class="meta-pill">Contact: fouadkassi1010@gmail.com</div>
+      </div>
+
+      <!-- Language switch -->
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+      </div>
+
+      <!-- ENGLISH POLICY -->
+      <div class="lang-block active" id="lang-en">
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">📌</span> 1. About FOKA+
+          </h2>
+          <p>
+            <span class="highlight">FOKA+</span> is a social utility app that
+            helps creators, brands and users better understand and manage their
+            social presence. The app focuses on
+            <strong>real engagement</strong> and <strong>authentic users</strong>
+            — not fake bots.
+          </p>
+          <p>
+            This Privacy Policy describes how we handle data when you use FOKA+
+            and when you connect your social accounts (for example, Instagram)
+            through official, policy-compliant methods.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">📥</span> 2. Data we collect
+          </h2>
+          <p>Depending on how you use FOKA+, we may collect:</p>
+          <ul>
+            <li>
+              <strong>Account information inside FOKA+:</strong> nickname,
+              email address (if you provide it), and in-app profile data.
+            </li>
+            <li>
+              <strong>Instagram profile data (only with your consent):</strong>
+              public username, profile picture URL, and basic public profile
+              info. We do <span class="danger">not</span> collect your
+              Instagram password.
+            </li>
+            <li>
+              <strong>Engagement / follow information:</strong> in some
+              features, we check if account A follows account B to prevent fraud
+              in reward systems (coins or tasks).
+            </li>
+            <li>
+              <strong>Usage data:</strong> basic analytics such as screens
+              visited, time in app, and technical logs used to improve
+              stability.
+            </li>
+            <li>
+              <strong>Device data:</strong> anonymised information like
+              operating system, app version, and device model.
+            </li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">🎯</span> 3. How we use your data
+          </h2>
+          <p>We use the collected data to:</p>
+          <ul>
+            <li>Display your profile inside the app (e.g. username, avatar).</li>
+            <li>
+              Verify that a follow or interaction is
+              <strong>real</strong>, in order to reduce cheating in the rewards
+              system.
+            </li>
+            <li>Maintain security and prevent abuse and spam.</li>
+            <li>Fix bugs, monitor performance, and improve FOKA+ features.</li>
+            <li>
+              Communicate with you (for example, support emails or important
+              updates).
+            </li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">📸</span> 4. Instagram & social data
+          </h2>
+          <p>
+            When FOKA+ integrates with Instagram or other Meta services, our
+            goal is to use
+            <strong>official APIs only (such as Instagram Basic Display or
+              Graph API)</strong> and to respect all platform policies.
+          </p>
+          <ul>
+            <li>
+              We access profile data (username, profile picture, basic public
+              info) only after your explicit consent and login.
+            </li>
+            <li>
+              For <strong>follow verification</strong>, the app checks whether a
+              real account A actually follows account B, to unlock rewards
+              fairly. We do not show or expose your full followers list to other
+              users.
+            </li>
+            <li>
+              We do <span class="danger">not</span> store your Instagram
+              password, and we do not ask you to share it outside official login
+              pages provided by Instagram / Meta.
+            </li>
+          </ul>
+          <p class="hint">
+            If Instagram or Meta change their policies, FOKA+ will adapt and
+            may update its behaviour and this policy accordingly.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">🤝</span> 5. Third-party services
+          </h2>
+          <p>
+            FOKA+ may use third-party services to operate the app, such as:
+          </p>
+          <ul>
+            <li>
+              <strong>Analytics / crash reporting</strong> (e.g. tools like
+              Firebase Analytics or similar) to understand app stability and
+              usage.
+            </li>
+            <li>
+              <strong>Backend / database services</strong> to store in-app
+              progress (coins, tasks, orders).
+            </li>
+          </ul>
+          <p>
+            These services process data under their own privacy policies. We aim
+            to use reputable providers and limit the data shared to what is
+            necessary.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">⏱️</span> 6. Data retention
+          </h2>
+          <p>We keep your data only for as long as necessary to:</p>
+          <ul>
+            <li>Operate and improve FOKA+ features.</li>
+            <li>Maintain accurate logs for security and fraud prevention.</li>
+            <li>Comply with legal obligations, if applicable.</li>
+          </ul>
+          <p>
+            If you request deletion of your account data, we will remove or
+            anonymise your personal information within a reasonable time, unless
+            we are required to keep some data for legal or security reasons.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">🛡️</span> 7. Your rights & choices
+          </h2>
+          <p>Depending on your country and local law, you may have the right to:</p>
+          <ul>
+            <li>Access the data we hold about you.</li>
+            <li>Request correction of inaccurate information.</li>
+            <li>Ask for deletion of certain data (“right to be forgotten”).</li>
+            <li>Withdraw consent for some processing (for example, analytics).</li>
+          </ul>
+          <p>
+            To exercise any of these rights, please contact us at
+            <span class="highlight">fouadofficial5@gmail.com</span> with enough
+            details to identify your account.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">👶</span> 8. Children’s privacy
+          </h2>
+          <p>
+            FOKA+ is not designed for children under the minimum age required by
+            local law to use social media platforms. We do not knowingly collect
+            personal data from children under that age.
+          </p>
+          <p>
+            If you believe that a child has used FOKA+ and provided personal
+            data without parental consent, please contact us and we will take
+            appropriate steps to remove the data.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">✉️</span> 9. Contact us
+          </h2>
+          <p>
+            If you have any questions about this Privacy Policy or how FOKA+
+            handles data, you can contact:
+          </p>
+          <ul>
+            <li><strong>Developer:</strong> Fouad Kassi</li>
+            <li>
+              <strong>Email:</strong>
+              <span class="highlight">fouadkassi1010@gmail.com</span>
+            </li>
+          </ul>
+          <p class="hint">
+            We are a small indie project and we appreciate your trust. Our goal
+            is to build a useful tool while respecting your privacy and platform
+            rules.
+          </p>
+        </div>
+      </div>
+
+      <!-- ARABIC POLICY -->
+      <div class="lang-block rtl" id="lang-ar">
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">📌</span> ١. عن تطبيق FOKA+
+          </h2>
+          <p>
+            <span class="highlight">FOKA+</span> هو تطبيق يساعد الأفراد
+            والعلامات التجارية على فهم وإدارة حضورهم على منصات التواصل
+            الاجتماعي، مع التركيز على
+            <strong>تفاعل حقيقي</strong> و<strong>مستخدمين حقيقيين</strong>،
+            وليس روبوتات أو حسابات وهمية.
+          </p>
+          <p>
+            تشرح هذه الصفحة كيف نتعامل مع بياناتك عند استخدامك للتطبيق، وعند
+            ربط حساباتك الاجتماعية (مثل Instagram) عبر الطرق الرسمية المسموح
+            بها من قِبل المنصة.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">📥</span> ٢. البيانات التي نقوم بجمعها
+          </h2>
+          <p>حسب طريقة استخدامك للتطبيق، قد نقوم بجمع ما يلي:</p>
+          <ul>
+            <li>
+              <strong>بيانات حسابك داخل FOKA+:</strong> مثل الاسم داخل التطبيق،
+              البريد الإلكتروني (إن قمت بإدخاله)، وبعض بيانات الملف الشخصي داخل
+              التطبيق.
+            </li>
+            <li>
+              <strong>بيانات ملفك في Instagram (بموافقتك فقط):</strong>
+              اسم المستخدم العام، رابط صورة البروفايل، وبعض المعلومات العامة
+              المتاحة للعامة. نحن
+              <span class="danger">لا</span> نجمع كلمة سر حسابك في Instagram.
+            </li>
+            <li>
+              <strong>معلومات المتابعة والتفاعل:</strong> في بعض المزايا نقوم
+              بالتحقق إن كان حساب A يتابع حساب B لمنع الغش في نظام المكافآت
+              (العملات والمهام).
+            </li>
+            <li>
+              <strong>بيانات الاستخدام:</strong> مثل الصفحات التي يتم زيارتها
+              داخل التطبيق، ومدة الاستخدام، وبعض السجلات التقنية لتحسين
+              الاستقرار.
+            </li>
+            <li>
+              <strong>بيانات الجهاز بشكل عام:</strong> مثل نوع نظام التشغيل،
+              إصدار التطبيق، وطراز الجهاز، بشكل غير معرف قدر الإمكان.
+            </li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">🎯</span> ٣. كيف نستخدم بياناتك
+          </h2>
+          <p>نستخدم البيانات التي يتم جمعها للأغراض التالية:</p>
+          <ul>
+            <li>عرض ملفك داخل التطبيق (مثل اسم المستخدم والصورة الشخصية).</li>
+            <li>
+              التحقق من أن المتابعة أو التفاعل
+              <strong>حقيقي</strong>، لتقليل الغش في نظام النقاط أو العملات.
+            </li>
+            <li>الحفاظ على أمان المنصة ومنع الإساءة أو الرسائل المزعجة.</li>
+            <li>إصلاح الأخطاء وتحسين أداء وميزات التطبيق.</li>
+            <li>
+              التواصل معك عند الحاجة (مثل الرد على رسائل الدعم أو إرسال تنبيهات
+              مهمة).
+            </li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">📸</span> ٤. بيانات Instagram والمنصات الاجتماعية
+          </h2>
+          <p>
+            عند ربط FOKA+ مع Instagram أو خدمات Meta الأخرى، نسعى لاستخدام
+            <strong>واجهات برمجة تطبيقات رسمية فقط</strong> (مثل
+            Instagram Basic Display أو Graph API)، مع الالتزام بسياسات المنصة.
+          </p>
+          <ul>
+            <li>
+              لا يتم الوصول إلى بيانات ملفك إلا بعد موافقتك وتسجيل دخولك عبر
+              الصفحات الرسمية لتسجيل الدخول.
+            </li>
+            <li>
+              في ميزة <strong>التحقق من المتابعة</strong>، يتم التأكد من أن
+              الحساب A يتابع الحساب B فعلاً، حتى تُمنح المكافآت بشكل عادل. لا
+              نقوم بعرض قائمة متابعاتك الكاملة للمستخدمين الآخرين.
+            </li>
+            <li>
+              نحن <span class="danger">لا</span> نخزن كلمة سر حسابك في Instagram،
+              ولا نطلب منك إدخالها في أي صفحة غير رسمية خارج Instagram / Meta.
+            </li>
+          </ul>
+          <p class="hint">
+            في حال تغيّرت سياسات Instagram أو Meta، سنقوم بتحديث طريقة عمل
+            التطبيق وهذه السياسة بما يتناسب مع تلك التغييرات.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">🤝</span> ٥. خدمات الطرف الثالث
+          </h2>
+          <p>
+            قد يعتمد التطبيق على بعض الخدمات الخارجية لتشغيل الميزات، مثل:
+          </p>
+          <ul>
+            <li>
+              <strong>خدمات التحليلات والأخطاء:</strong> لفهم أداء التطبيق
+              واستقراره (مثل أدوات التحليل أو Crash Reporting).
+            </li>
+            <li>
+              <strong>خدمات الاستضافة وقواعد البيانات:</strong> لتخزين تقدمك في
+              التطبيق (مثل العملات، المهام، الطلبات).
+            </li>
+          </ul>
+          <p>
+            تخضع هذه الخدمات لسياسات الخصوصية الخاصة بها، ونحن نحاول قدر
+            الإمكان اختيار جهات موثوقة، ومشاركة أقل قدر من البيانات اللازمة
+            لتشغيل التطبيق.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">⏱️</span> ٦. مدة الاحتفاظ بالبيانات
+          </h2>
+          <p>نحتفظ ببياناتك فقط بالقدر اللازم من أجل:</p>
+          <ul>
+            <li>تشغيل وتطوير ميزات FOKA+.</li>
+            <li>الحفاظ على سجلات الأمان ومنع الغش أو إساءة الاستخدام.</li>
+            <li>الامتثال لأي التزامات قانونية (إن وجدت).</li>
+          </ul>
+          <p>
+            إذا طلبت حذف بياناتك، سنعمل على إزالة أو إخفاء معلوماتك الشخصية خلال
+            فترة زمنية معقولة، ما لم يُطلَب منا الاحتفاظ بجزء منها لأسباب قانونية
+            أو أمنية.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">🛡️</span> ٧. حقوقك واختياراتك
+          </h2>
+          <p>
+            بحسب القوانين المعمول بها في بلدك، قد تكون لك الحقوق التالية فيما
+            يخص بياناتك:
+          </p>
+          <ul>
+            <li>طلب الاطلاع على البيانات التي نحتفظ بها عنك.</li>
+            <li>طلب تصحيح أي معلومات غير دقيقة.</li>
+            <li>طلب حذف بعض البيانات (“الحق في النسيان”) في حدود القانون.</li>
+            <li>سحب الموافقة على بعض أنواع المعالجة (مثل التحليلات).</li>
+          </ul>
+          <p>
+            لممارسة أي من هذه الحقوق، يمكنك التواصل معنا عبر البريد:
+            <span class="highlight">fouadofficial5@gmail.com</span> مع ذكر
+            تفاصيل كافية لتحديد حسابك.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">👶</span> ٨. خصوصية الأطفال
+          </h2>
+          <p>
+            تطبيق FOKA+ غير موجّه للأطفال دون العمر المسموح به قانونًا لاستخدام
+            منصات التواصل الاجتماعي، ولا نسعى إلى جمع بيانات شخصية عن قصد من
+            هذه الفئة العمرية.
+          </p>
+          <p>
+            إذا كنت تعتقد أنه تم جمع بيانات لطفل عبر التطبيق دون موافقة ولي
+            الأمر، يرجى التواصل معنا لنقوم باتخاذ الخطوات اللازمة لحذف هذه
+            البيانات.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">
+            <span class="icon">✉️</span> ٩. التواصل معنا
+          </h2>
+          <p>
+            لأي استفسار بخصوص سياسة الخصوصية أو طريقة تعامل FOKA+ مع البيانات،
+            يمكنك التواصل مع:
+          </p>
+          <ul>
+            <li><strong>المطوّر:</strong> Fouad Kassi</li>
+            <li>
+              <strong>البريد الإلكتروني:</strong>
+              <span class="highlight">fouadkassi1010@gmail.com</span>
+            </li>
+          </ul>
+          <p class="hint">
+            نحن مشروع صغير مستقل، ونقدّر ثقتك. هدفنا أن نقدّم أداة مفيدة مع احترام
+            خصوصيتك والالتزام بسياسات المنصات.
+          </p>
+        </div>
+      </div>
+
+      <footer>
+        This document is for information purposes only and does not constitute
+        legal advice. Please review and adapt it to your exact implementation
+        if needed.
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".lang-btn");
+    const blocks = {
+      en: document.getElementById("lang-en"),
+      ar: document.getElementById("lang-ar"),
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        Object.entries(blocks).forEach(([code, el]) => {
+          el.classList.toggle("active", code === lang);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
